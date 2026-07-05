@@ -1,0 +1,24 @@
+{
+  "topic": "Python编程",
+  "concepts": [
+    {
+      "id": "Python编程-语法-0",
+      "title": "Python 列表推导",
+      "source_file": "Topics\\Python编程\\语法.md",
+      "excerpt": "# Python 列表推导\n\n## 语法\n\n`[expr for x in iterable if cond]` 一行生成新列表。\n\n## 与 map 的区别\n\n列表推导更 Pythonic；map 适合已有函数引用。"
+    },
+    {
+      "id": "Python编程-语法-1",
+      "title": "语法",
+      "source_file": "Topics\\Python编程\\语法.md",
+      "excerpt": "# Python 列表推导\n\n## 语法\n\n`[expr for x in iterable if cond]` 一行生成新列表。\n\n## 与 map 的区别\n\n列表推导更 Pythonic；map 适合已有函数引用。"
+    },
+    {
+      "id": "Python编程-语法-2",
+      "title": "与 map 的区别",
+      "source_file": "Topics\\Python编程\\语法.md",
+      "excerpt": "# Python 列表推导\n\n## 语法\n\n`[expr for x in iterable if cond]` 一行生成新列表。\n\n## 与 map 的区别\n\n列表推导更 Pythonic；map 适合已有函数引用。"
+    }
+  ],
+  "updated_at": "2026-07-04T03:13:50.953584+00:00"
+}

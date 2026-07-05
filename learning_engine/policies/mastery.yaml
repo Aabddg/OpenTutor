@@ -1,0 +1,47 @@
+# 掌握度策略（缝合自 xuexi-learning-skill / open-cognition / RetainCraft）
+
+mastery:
+  # 连续正确次数达到阈值才标记掌握
+  consecutive_correct_required: 2
+  # 单次测验最低正确率（0-1）
+  min_quiz_accuracy: 0.8
+  # FSRS stability 天数阈值（与 OpenTutor FSRS 对齐）
+  min_stability_days: 3.0
+  # 未掌握不得进入下一概念
+  block_next_concept_until_mastered: true
+
+fsrs:
+  # 复习队列优先级：到期 > 新学 > 薄弱
+  due_first: true
+  max_reviews_per_day: 40
+  new_cards_per_day: 10
+
+daily:
+  # 每日任务生成
+  prioritize_due_reviews: true
+  then_continue_active_topic: true
+  feynman_weekly: true  # 每周 1 次费曼周检
+
+practice_types:
+  concept:
+    quiz_formats: [multiple_choice, fill_blank, short_answer, feynman]
+  procedure:
+    quiz_formats: [step_calculation, code_trace]
+  application:
+    quiz_formats: [scenario, structured_journal]
+
+loop_steps:
+  - id: init
+    name: 立项
+  - id: decompose
+    name: 拆解
+  - id: teach
+    name: 讲解
+  - id: retrieve
+    name: 检索测验
+  - id: diagnose
+    name: 诊断
+  - id: schedule
+    name: FSRS调度
+  - id: recap
+    name: 日复盘

@@ -1,0 +1,98 @@
+{
+  "$comment": "Single source of truth for markdown rendering + AI output. Stack aligned with Docusaurus v3 (remark-math 6 + rehype-katex 7 + remark-gfm) and remarkjs/unified ecosystem.",
+  "version": 1,
+  "references": {
+    "remarkMath": "https://github.com/remarkjs/remark-math",
+    "remarkGfm": "https://github.com/remarkjs/remark-gfm",
+    "rehypeKatex": "https://github.com/remarkjs/rehype-katex",
+    "docusaurusMath": "https://docusaurus.io/docs/markdown-features/math-equations",
+    "docusaurusMermaid": "https://docusaurus.io/docs/markdown-features/diagrams",
+    "nextMdxPlugins": "https://nextjs.org/docs/pages/guides/mdx"
+  },
+  "renderStack": {
+    "remarkPlugins": ["remark-gfm", "remark-math"],
+    "rehypePlugins": ["rehype-katex", "rehype-github-alerts"],
+    "packages": {
+      "react-markdown": "^10.1.0",
+      "remark-gfm": "^4.0.1",
+      "remark-math": "^6.0.0",
+      "rehype-katex": "^7.0.1",
+      "rehype-github-alerts": "^3.0.0",
+      "katex": "^0.16.44",
+      "mermaid": "^11.14.0"
+    }
+  },
+  "katex": {
+    "strict": "warn",
+    "trust": false,
+    "errorColor": "#cc0000",
+    "cssPackage": "katex/dist/katex.min.css"
+  },
+  "mermaid": {
+    "fenceLanguage": "mermaid",
+    "initialize": {
+      "startOnLoad": false,
+      "theme": "default",
+      "suppressErrorRendering": true,
+      "htmlLabels": false
+    },
+    "allowedDiagramTypes": ["mindmap", "graph TD", "graph LR", "flowchart TD", "flowchart LR"]
+  },
+  "normalization": {
+    "order": ["math", "tables", "spreadFormulas", "escapeMathBackslashes", "splitListDisplayMath", "mermaid"],
+    "latexCommands": [
+      "text", "frac", "approx", "sum", "sqrt", "mathrm", "mathbf", "cdot", "times",
+      "div", "pm", "leq", "geq", "neq", "infty", "alpha", "beta", "gamma", "delta",
+      "left", "right", "begin", "end"
+    ],
+    "parenLatexOpenPrefixes": ["( \\"],
+    "displayMathTriggers": {
+      "commands": ["frac", "sum"],
+      "minInnerLength": 72
+    },
+    "escapePercentInMath": true,
+    "splitJammedTableRows": true,
+    "tableRowJamPattern": "\\|\\s+\\|",
+    "spreadInlineFormulas": true,
+    "stabilizeMermaidBlocks": true
+  },
+  "aiOutputRules": {
+    "math": [
+      "Use KaTeX with $...$ for inline math and $$...$$ for display/block equations.",
+      "Never wrap LaTeX in plain parentheses like ( \\text{...} ); remark-math only recognizes $ delimiters.",
+      "Escape percent signs inside math as \\% (e.g. $\\text{主色60\\%}$).",
+      "Prefer \\text{...} for Chinese labels inside formulas."
+    ],
+    "tables": [
+      "Use GitHub Flavored Markdown tables: one row per line, header row then | :--- | separator row.",
+      "Never jam multiple table rows on a single line (bad: | a | b | | c | d |).",
+      "Add a brief intro sentence before each table."
+    ],
+    "mermaid": [
+      "Wrap diagrams in ```mermaid fenced blocks (same convention as Docusaurus theme-mermaid).",
+      "Prefer mindmap or graph TD only; keep node labels short plain text.",
+      "Do not put code snippets, JSON, braces, quotes, or long examples inside Mermaid nodes.",
+      "Put detailed examples in normal markdown bullets below the diagram."
+    ],
+    "alerts": [
+      "Use GitHub alert blockquotes: > [!IMPORTANT], > [!TIP], > [!NOTE], > [!WARNING], > [!CAUTION]",
+      "One concise idea per alert; do not nest alerts inside lists when avoidable."
+    ],
+    "guided": [
+      "Default note format: guided study note with sections 一句话听懂, 用一个比喻理解, 流程怎么走, 分步搞懂, 自测一下, 本章带走",
+      "Lead with narrative and analogy before bullet lists; avoid flat 关键要点 dumps",
+      "Include at least one > [!TIP] or > [!IMPORTANT] callout in 分步搞懂"
+    ],
+    "general": [
+      "Output valid markdown only; no HTML wrappers.",
+      "Use proper heading hierarchy (##, ###) — never lone # lines.",
+      "Preserve code blocks with triple-backtick fences and language tags."
+    ],
+    "visualPreferenceOverrides": {
+      "auto": "Choose the best visual: flowchart for processes, tables for comparisons, mindmap for hierarchies, KaTeX for formulas.",
+      "diagram_heavy": "Prefer Mermaid diagrams (mindmap or graph TD) wherever structure helps; supplement with brief bullets.",
+      "text_heavy": "Prefer bullets and paragraphs; use tables only for comparisons; minimize diagrams.",
+      "mixed": "Balance bullets, one diagram per major section when helpful, and tables for structured data."
+    }
+  }
+}

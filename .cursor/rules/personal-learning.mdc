@@ -1,0 +1,42 @@
+---
+description: 【强制·项目B】修改 personal-learning 前必读
+globs:
+  - personal-learning/**
+alwaysApply: true
+---
+
+# 项目 B：修改前强制项
+
+**触发条件**：任何 `personal-learning/**` 下的 Edit/Write。  
+**第一步**：Read `docs/PRE-FLIGHT.md` → Read `docs/MODULE-MAP.md` §B → 检索 `docs/KNOWN-RULES.md`（B01–B13）→ Read `personal-learning/docs/BACKGROUND.md`。
+
+## 模块入口（改哪里查哪节）
+
+| 改什么 | MODULE-MAP | 关键文件 |
+|--------|------------|----------|
+| 配置/env | B1 | `app/.env`, `project_paths.py`, `sync-env.ps1` |
+| OpenTutor 核心 API | B2 | `apps/api/routers/`, `config.py` |
+| Learning Engine / Vault | B3 | `routers/learning_engine.py`, `learning_engine/`, `vault_bridge/` |
+| 前端 / Dashboard | B4 | `lib/api/learning-engine.ts`, `learning-today-section.tsx` |
+| LOOM/LECTOR | B5 | `.env`, `flashcards.py`, `progress_knowledge.py` |
+| Docker | B6 | `docker-compose.yml` |
+
+## 禁止（详见 KNOWN-RULES）
+
+- 手改 `apps/api/.env` 作为独立配置
+- `parents[4]`、`engine._load_*` 私有方法
+- 组件硬编码 `/api/learning-engine`
+- OpenTutor 核心 router 写 vault 逻辑
+- 静默合并 vault FSRS 与 SQLite FSRS
+
+## 改后必跑
+
+```powershell
+cd personal-learning/app
+pytest tests/test_stitch_integration.py -q
+```
+（仅当改动 B3 缝合层或 vault_bridge / learning_engine）
+
+## 数据流（不可乱接）
+
+`LearningTodaySection` → `learning-engine.ts` → `/api/learning-engine/*` → `vault_bridge` + `learning_engine`

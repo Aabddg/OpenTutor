@@ -1,0 +1,64 @@
+{
+  "topics": {
+    "测试2": {
+      "id": "测试2",
+      "title": "测试2",
+      "priority": 1,
+      "daily_minutes": 45,
+      "deadline": null,
+      "current_step": "teach",
+      "current_concept_index": 0,
+      "created_at": "2026-07-01T02:56:37.179572+00:00",
+      "concepts": [
+        {
+          "id": "测试2-0",
+          "title": "A",
+          "practice_type": "concept",
+          "mastered": false,
+          "consecutive_correct": 0,
+          "last_error_tag": null,
+          "fsrs_stability": 0.0
+        }
+      ]
+    },
+    "python编程": {
+      "id": "python编程",
+      "title": "Python编程",
+      "priority": 1,
+      "daily_minutes": 45,
+      "deadline": null,
+      "current_step": "teach",
+      "current_concept_index": 0,
+      "created_at": "2026-07-04T01:24:15.538457+00:00",
+      "concepts": [
+        {
+          "id": "python编程-0",
+          "title": "Python 列表推导",
+          "practice_type": "concept",
+          "mastered": false,
+          "consecutive_correct": 0,
+          "last_error_tag": null,
+          "fsrs_stability": 0.0
+        },
+        {
+          "id": "python编程-1",
+          "title": "语法",
+          "practice_type": "concept",
+          "mastered": false,
+          "consecutive_correct": 0,
+          "last_error_tag": null,
+          "fsrs_stability": 0.0
+        },
+        {
+          "id": "python编程-2",
+          "title": "与 map 的区别",
+          "practice_type": "concept",
+          "mastered": false,
+          "consecutive_correct": 0,
+          "last_error_tag": null,
+          "fsrs_stability": 0.0
+        }
+      ]
+    }
+  }
+}

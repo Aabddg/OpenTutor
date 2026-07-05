@@ -1,0 +1,131 @@
+```json
+[
+  {
+    "type": "mc",
+    "question": "使用 UI-UX-Pro-Max 工具生成设计系统时，若要输出 Markdown 格式，应使用哪个参数？",
+    "options": {
+      "A": "-f markdown",
+      "B": "--format markdown",
+      "C": "-f md",
+      "D": "--output markdown"
+    },
+    "correct_answer": "A",
+    "explanation": "材料中明确给出了示例：`--design-system -f markdown`，其中 `-f markdown` 用于指定 Markdown 输出格式。",
+    "problem_metadata": {
+      "core_concept": "设计系统生成命令参数",
+      "bloom_level": "remember",
+      "skill_focus": "命令参数识别",
+      "layer_justification": "直接考查材料中明确给出的参数用法，属于记忆层级。",
+      "source_section": "设计系统命令（进阶）",
+      "source_evidence": "Generate with Markdown output python3 .claude/skills/ui-ux-pro-max/scripts/search.py \"fintech banking\" --design-system -f markdown",
+      "potential_traps": ["混淆 -f markdown 与 --format markdown", "误认为默认输出为 Markdown"]
+    }
+  },
+  {
+    "type": "mc",
+    "question": "在设计系统的持久化（Persist）模式中，页面特定覆盖文件存放在什么位置？",
+    "options": {
+      "A": "design-system/MASTER.md",
+      "B": "design-system/pages/[page-name].md",
+      "C": "design-system/overrides/[page-name].md",
+      "D": "design-system/persist/[page-name].md"
+    },
+    "correct_answer": "B",
+    "explanation": "材料中明确指出文件夹结构为：MASTER.md 位于根目录，页面特定覆盖文件存放在 pages/ 子目录下，如 `design-system/pages/dashboard.md`。",
+    "problem_metadata": {
+      "core_concept": "设计系统持久化结构",
+      "bloom_level": "remember",
+      "skill_focus": "文件路径记忆",
+      "layer_justification": "直接考查材料中给出的文件夹结构，属于记忆层级。",
+      "source_section": "设计系统命令（进阶）",
+      "source_evidence": "This creates a folder structure: ├── MASTER.md # Global Source of Truth (colors, typography, spacing, components) └── pages/ └── dashboard.md # Page-specific overrides (only deviations from Master)",
+      "potential_traps": ["误认为是 MASTER.md 的一部分", "混淆为 overrides/ 目录"]
+    }
+  },
+  {
+    "type": "mc",
+    "question": "在层级检索（Hierarchical Retrieval）中，当构建某个页面（如 Checkout）时，若页面文件不存在，系统应使用什么规则？",
+    "options": {
+      "A": "仅使用 Master 规则",
+      "B": "仅使用默认系统规则",
+      "C": "同时使用 Master 规则和其他页面规则",
+      "D": "提示用户创建页面文件"
+    },
+    "correct_answer": "A",
+    "explanation": "材料中明确说明：If the page file exists, prioritize its rules. If not, use the Master rules exclusively. 即页面文件不存在时，只使用 Master 规则。",
+    "problem_metadata": {
+      "core_concept": "层级检索规则优先级",
+      "bloom_level": "understand",
+      "skill_focus": "规则理解与应用",
+      "layer_justification": "需要理解并应用材料中描述的层级检索逻辑，属于理解层级。",
+      "source_section": "设计系统命令（进阶）",
+      "source_evidence": "If the page file exists, prioritize its rules. If not, use the Master rules exclusively.",
+      "potential_traps": ["认为会使用其他页面规则", "认为需要用户提示"]
+    }
+  },
+  {
+    "type": "tf",
+    "question": "使用 UI-UX-Pro-Max 工具生成设计系统时，可以通过 --domain style 参数进行领域特定搜索（例如搜索玻璃态主题）。",
+    "options": null,
+    "correct_answer": "True",
+    "explanation": "材料中给出了明确的示例：`python3 .claude/skills/ui-ux-pro-max/scripts/search.py \"glassmorphism\" --domain style`，这证明了可以使用 --domain style 进行领域特定搜索。",
+    "problem_metadata": {
+      "core_concept": "领域特定搜索参数",
+      "bloom_level": "remember",
+      "skill_focus": "命令参数识别",
+      "layer_justification": "直接考查材料中给出的命令示例，属于记忆层级。",
+      "source_section": "设计系统命令（进阶）",
+      "source_evidence": "Domain-specific search python3 .claude/skills/ui-ux-pro-max/scripts/search.py \"glassmorphism\" --domain style",
+      "potential_traps": []
+    }
+  },
+  {
+    "type": "fill_blank",
+    "question": "在设计系统的持久化模式中，全局事实源（Global Source of Truth）文件名为 _____。",
+    "options": null,
+    "correct_answer": "MASTER.md",
+    "explanation": "材料中的文件夹结构明确显示：MASTER.md 是全局事实源文件，包含颜色、排版、间距、组件等全局规则。",
+    "problem_metadata": {
+      "core_concept": "设计系统持久化文件名",
+      "bloom_level": "remember",
+      "skill_focus": "文件名称记忆",
+      "layer_justification": "直接考查材料中给出的文件名，属于记忆层级。",
+      "source_section": "设计系统命令（进阶）",
+      "source_evidence": "This creates a folder structure: ├── MASTER.md # Global Source of Truth (colors, typography, spacing, components) └── pages/ └── dashboard.md # Page-specific overrides (only deviations from Master)",
+      "potential_traps": []
+    }
+  },
+  {
+    "type": "short_answer",
+    "question": "请简要说明 UI-UX-Pro-Max 工具中层级检索（Hierarchical Retrieval）的工作原理。",
+    "options": null,
+    "correct_answer": "构建页面时，首先检查 design-system/pages/[page-name].md 文件是否存在。如果存在，则优先使用该页面文件的规则；如果不存在，则仅使用 MASTER.md（全局事实源）中的规则。",
+    "explanation": "本题考查对层级检索流程的理解。关键得分点包括：1. 先检查页面文件存在性；2. 存在时优先使用页面规则；3. 不存在时只使用 Master 规则。",
+    "problem_metadata": {
+      "core_concept": "层级检索工作原理",
+      "bloom_level": "understand",
+      "skill_focus": "流程理解与描述",
+      "layer_justification": "需要用自己的语言复述材料中的检索流程，属于理解层级。",
+      "source_section": "设计系统命令（进阶）",
+      "source_evidence": "When building a specific page (e.g., \"Checkout\"), first check If the page file exists, its rules override the Master file If not, use exclusively the Master rules Context-aware retrieval prompt: I am building the [Page Name] page. Please read design-system/MASTER.md. Also check if design-system/pages/[page-name].md exists. If the page file exists, prioritize its rules. If not, use the Master rules exclusively.",
+      "potential_traps": ["遗漏检查页面文件存在性的步骤", "混淆优先顺序"]
+    }
+  },
+  {
+    "type": "coding",
+    "question": "请编写一个命令，使用 UI-UX-Pro-Max 工具为关键词\"SaaS dashboard\"生成设计系统，输出 ASCII 格式，项目名称为\"MyApp\"，并同时创建页面特定覆盖文件（页面名为\"dashboard\"）。",
+    "options": null,
+    "correct_answer": "python3 .claude/skills/ui-ux-pro-max/scripts/search.py \"SaaS dashboard\" --design-system --persist -p \"MyApp\" --page \"dashboard\"",
+    "explanation": "根据材料，使用 --persist 参数持久化设计系统，-p 指定项目名称，--page 创建页面特定覆盖文件。注意需要先执行生成并持久化的命令，再执行创建页面文件的命令。材料中展示了两个独立命令的组合用法。",
+    "problem_metadata": {
+      "core_concept": "设计系统命令组合使用",
+      "bloom_level": "apply",
+      "skill_focus": "命令参数组合应用",
+      "layer_justification": "需要根据材料中的命令格式，组合多个参数完成特定任务，属于应用层级。",
+      "source_section": "设计系统命令（进阶）",
+      "source_evidence": "Generate and persist to design-system/MASTER.md python3 .claude/skills/ui-ux-pro-max/scripts/search.py \"SaaS dashboard\" --design-system --persist -p \"MyApp\" Also create a page-specific override file python3 .claude/skills/ui-ux-pro-max/scripts/search.py \"SaaS dashboard\" --design-system --persist -p \"MyApp\" --page \"dashboard\"",
+      "potential_traps": ["忘记使用 --design-system 参数", "不记得 -p 参数的作用", "遗漏 --persist 参数"]
+    }
+  }
+]
+```
